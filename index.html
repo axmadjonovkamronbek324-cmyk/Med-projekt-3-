@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shifo Plus</title>
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { display: ['Fraunces', 'serif'], sans: ['Onest', 'system-ui', 'sans-serif'] },
+          colors: {
+            ink: '#10211f', muted: '#5b6b68', line: '#dfe7e4', paper: '#f6f8f5', coral: '#e2614b',
+            brand: { 50: '#e9f6f1', 100: '#cdebe0', 500: '#14806a', 600: '#0f6b58', 700: '#0b5446' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { text-wrap: pretty; }
+    .chip[aria-pressed="true"], .tab[aria-selected="true"], .lang[aria-pressed="true"] { background:#10211f; color:#fff; border-color:#10211f; }
+    #adminView .lang[aria-pressed="true"] { background:#fff; color:#10211f; border-color:#fff; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Shifo Plus">
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3063/3063176.png">
+  <style>
+    /* Mobil ilova ko'rinishi uchun maxsus CSS */
+    @media (max-width: 640px) {
+      body {
+        padding-bottom: 70px; /* Pastki menyu uchun joy */
+      }
+      .mobile-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #10211f;
+        display: flex;
+        justify-content: space-around;
+        padding: 12px;
+        z-index: 50;
+        border-top: 1px solid #14806a;
+      }
+      .mobile-nav button {
+        color: white;
+        font-size: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        opacity: 0.7;
+      }
+      .mobile-nav button.active {
+        opacity: 1;
+        color: #14806a;
+      }
+      header { border-radius: 0 0 20px 20px; }
+    }
+  </style>
+</head>
+<body class="bg-paper font-sans text-ink antialiased">
+
+<!-- ============================================================
+     1) OMMAVIY SAYT (bemorlar uchun)
+     ============================================================ -->
+<div id="publicView">
+  <div class="bg-ink text-white/80 text-sm">
+    <div class="max-w-7xl mx-auto px-5 py-2 flex flex-wrap justify-between gap-2">
+      <span data-i18n="topbar_hours"></span>
+      <span><span data-i18n="topbar_emergency"></span>: <a href="tel:103" class="text-white font-semibold">103</a> · <span data-i18n="topbar_reception"></span>: <a href="tel:+998712000000" class="text-white font-semibold">+998 71 200 00 00</a></span>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b border-line">
+    <nav class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2 shrink-0">
+        <span class="w-9 h-9 rounded-lg bg-brand-500 grid place-items-center text-white font-bold text-xl">+</span>
+        <span class="font-display text-2xl font-semibold">Shifo Plus</span>
+      </a>
+      <ul class="hidden lg:flex gap-7 text-[15px] font-medium text-muted">
+        <li><a href="#yonalishlar" class="hover:text-ink" data-i18n="nav_specs"></a></li>
+        <li><a href="#shifokorlar" class="hover:text-ink" data-i18n="nav_doctors"></a></li>
+        <li><a href="#narxlar" class="hover:text-ink" data-i18n="nav_prices"></a></li>
+        <li><a href="#savollar" class="hover:text-ink" data-i18n="nav_faq"></a></li>
+        <li><a href="#aloqa" class="hover:text-ink" data-i18n="nav_contact"></a></li>
+      </ul>
+      <div class="flex items-center gap-2">
+        <div class="langSwitch hidden sm:flex"></div>
+        <button data-open-booking class="bg-coral hover:bg-[#cc4f3a] text-white px-5 h-11 rounded-full font-semibold whitespace-nowrap" data-i18n="book_btn"></button>
+        <button id="menuBtn" class="lg:hidden w-11 h-11 rounded-full border border-line" aria-label="Menu">☰</button>
+      </div>
+    </nav>
+    <div id="mobileMenu" class="lg:hidden hidden border-t border-line px-5 py-3 space-y-1">
+      <div class="langSwitch flex sm:hidden mb-2"></div>
+      <a href="#yonalishlar" class="block py-2" data-i18n="nav_specs"></a>
+      <a href="#shifokorlar" class="block py-2" data-i18n="nav_doctors"></a>
+      <a href="#narxlar" class="block py-2" data-i18n="nav_prices"></a>
+      <a href="#savollar" class="block py-2" data-i18n="nav_faq"></a>
+      <a href="#aloqa" class="block py-2" data-i18n="nav_contact"></a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="max-w-7xl mx-auto px-5 pt-14 pb-16 grid lg:grid-cols-12 gap-10 items-end">
+    <div class="lg:col-span-7">
+      <p class="text-brand-600 font-semibold mb-4" data-i18n="hero_kicker"></p>
+      <h1 class="font-display text-5xl md:text-6xl leading-[1.05] font-semibold">
+        <span data-i18n="hero_title_a"></span> <span class="text-brand-500" data-i18n="hero_title_b"></span><span data-i18n="hero_title_c"></span>
+      </h1>
+      <p class="mt-6 text-lg text-muted max-w-xl" data-i18n="hero_sub"></p>
+      <form id="heroSearch" class="mt-8 flex flex-col sm:flex-row gap-2 bg-white border border-line rounded-2xl p-2 max-w-xl shadow-sm">
+        <input id="heroInput" type="text" data-i18n-ph="hero_ph" class="flex-1 px-4 h-12 rounded-xl outline-none focus:ring-2 focus:ring-brand-500" />
+        <button class="bg-ink text-white px-6 h-12 rounded-xl font-semibold" data-i18n="hero_find"></button>
+      </form>
+      <div class="mt-4 flex flex-wrap gap-x-3 gap-y-2 text-sm" id="popularTags"></div>
+    </div>
+    <aside class="lg:col-span-5 bg-white border border-line rounded-3xl p-6">
+      <div class="flex justify-between items-baseline">
+        <h2 class="font-display text-2xl font-semibold" data-i18n="today_free"></h2>
+        <span class="text-sm text-muted" id="todayLabel"></span>
+      </div>
+      <ul id="todaySlots" class="mt-5 divide-y divide-line"></ul>
+      <a href="#shifokorlar" class="mt-5 inline-block text-brand-600 font-semibold hover:underline" data-i18n="all_doctors"></a>
+    </aside>
+  </section>
+
+  <!-- Yo'nalishlar -->
+  <section id="yonalishlar" class="bg-white border-y border-line">
+    <div class="max-w-7xl mx-auto px-5 py-16">
+      <div class="flex flex-wrap justify-between items-end gap-4 mb-10">
+        <div>
+          <h2 class="font-display text-4xl font-semibold" data-i18n="specs_title"></h2>
+          <p class="text-muted mt-2" data-i18n="specs_sub"></p>
+        </div>
+        <p class="text-muted"><span id="specCount" class="font-semibold text-ink"></span> <span data-i18n="specs_count"></span></p>
+      </div>
+      <div id="specGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-line"></div>
+    </div>
+  </section>
+
+  <!-- Shifokorlar -->
+  <section id="shifokorlar" class="max-w-7xl mx-auto px-5 py-16">
+    <div class="flex flex-wrap justify-between items-end gap-4 mb-6">
+      <h2 class="font-display text-4xl font-semibold" data-i18n="doctors_title"></h2>
+      <input id="docSearch" type="search" data-i18n-ph="doc_search_ph" class="w-full sm:w-80 h-11 px-4 rounded-full border border-line bg-white outline-none focus:ring-2 focus:ring-brand-500" />
+    </div>
+    <div id="chips" class="flex gap-2 overflow-x-auto pb-3 mb-6"></div>
+    <div id="docGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    <p id="docEmpty" class="hidden text-center text-muted py-16" data-i18n="empty"></p>
+  </section>
+
+  <!-- Narxlar -->
+  <section id="narxlar" class="bg-ink text-white">
+    <div class="max-w-7xl mx-auto px-5 py-16 grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4">
+        <h2 class="font-display text-4xl font-semibold" data-i18n="prices_title"></h2>
+        <p class="text-white/70 mt-3" data-i18n="prices_sub"></p>
+        <p class="text-white/50 text-sm mt-6" data-i18n="prices_note"></p>
+      </div>
+      <div class="lg:col-span-8">
+        <table class="w-full text-left">
+          <thead class="text-white/50 text-sm">
+            <tr class="border-b border-white/15"><th class="py-3 font-medium" data-i18n="service"></th><th class="py-3 font-medium text-right" data-i18n="price_col"></th></tr>
+          </thead>
+          <tbody id="priceBody" class="text-[17px]"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="savollar" class="max-w-4xl mx-auto px-5 py-16">
+    <h2 class="font-display text-4xl font-semibold mb-8" data-i18n="faq_title"></h2>
+    <div id="faq" class="divide-y divide-line border-y border-line"></div>
+  </section>
+
+  <!-- Aloqa + Ariza -->
+  <section id="aloqa" class="bg-brand-50 border-t border-line">
+    <div class="max-w-7xl mx-auto px-5 py-16 grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-5 space-y-8">
+        <div>
+          <h3 class="font-display text-2xl font-semibold" data-i18n="address"></h3>
+          <p class="mt-3 text-muted" data-i18n="address_text"></p>
+        </div>
+        <div>
+          <h3 class="font-display text-2xl font-semibold" data-i18n="nav_contact"></h3>
+          <p class="mt-3"><a href="tel:+998712000000" class="font-semibold hover:underline">+998 71 200 00 00</a></p>
+          <p><a href="mailto:info@shifoplus.uz" class="hover:underline">info@shifoplus.uz</a> · <a href="#" class="text-brand-600 font-semibold">Telegram: @shifoplus</a></p>
+        </div>
+        <div>
+          <h3 class="font-display text-2xl font-semibold" data-i18n="hours"></h3>
+          <p class="mt-3 text-muted whitespace-pre-line" data-i18n="hours_text"></p>
+        </div>
+      </div>
+      <form id="requestForm" class="lg:col-span-7 bg-white border border-line rounded-3xl p-6 md:p-8 space-y-4">
+        <h3 class="font-display text-3xl font-semibold" data-i18n="request_title"></h3>
+        <p class="text-muted -mt-2" data-i18n="request_sub"></p>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="block"><span class="text-sm font-medium" data-i18n="f_name"></span>
+            <input name="name" required class="mt-1 w-full h-11 px-4 rounded-xl border border-line focus:ring-2 focus:ring-brand-500 outline-none" /></label>
+          <label class="block"><span class="text-sm font-medium" data-i18n="f_phone"></span>
+            <input name="phone" required type="tel" placeholder="+998 __ ___ __ __" pattern="[+0-9 ()-]{9,}" class="mt-1 w-full h-11 px-4 rounded-xl border border-line focus:ring-2 focus:ring-brand-500 outline-none" /></label>
+        </div>
+        <label class="block"><span class="text-sm font-medium" data-i18n="type"></span>
+          <select name="type" id="reqType" class="mt-1 w-full h-11 px-3 rounded-xl border border-line bg-white"></select></label>
+        <label class="block"><span class="text-sm font-medium" data-i18n="message"></span>
+          <textarea name="message" rows="3" class="mt-1 w-full px-4 py-2 rounded-xl border border-line"></textarea></label>
+        <div class="flex flex-wrap items-center gap-4">
+          <button class="h-12 px-8 rounded-full bg-ink text-white font-semibold" data-i18n="req_send"></button>
+          <p id="reqDone" class="hidden text-brand-600 font-semibold" data-i18n="req_done"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-ink text-white/60 text-sm">
+    <div class="max-w-7xl mx-auto px-5 py-6 flex flex-wrap justify-between gap-2">
+      <span>© <span class="yearNow"></span> Shifo Plus. <span data-i18n="footer_rights"></span></span>
+      <a href="#admin" class="hover:text-white underline underline-offset-4" data-i18n="nav_admin"></a>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     2) ADMIN PANEL: Qabullar, Arizalar, Hisob-kitob
+     ============================================================ -->
+<div id="adminView" class="hidden min-h-screen">
+  <header class="bg-ink text-white sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="w-9 h-9 rounded-lg bg-brand-500 grid place-items-center font-bold text-xl shrink-0">+</span>
+        <span class="font-display text-xl font-semibold">Shifo Plus</span>
+        <span class="text-white/50 text-sm hidden sm:inline" data-i18n="adm_title"></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="langSwitch flex"></div>
+        <a href="#top" class="hidden sm:inline-flex items-center h-9 px-3 rounded-full border border-white/20 text-sm hover:bg-white/10" data-i18n="adm_back"></a>
+        <button id="logoutBtn" class="hidden h-9 px-3 rounded-full border border-white/20 text-sm hover:bg-white/10" data-i18n="logout"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PIN kirish -->
+  <section id="pinGate" class="max-w-sm mx-auto px-5 py-24">
+    <form id="pinForm" class="bg-white border border-line rounded-3xl p-8 space-y-4">
+      <h2 class="font-display text-3xl font-semibold" data-i18n="pin_title"></h2>
+      <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" data-i18n-ph="pin_ph" class="w-full h-12 px-4 rounded-xl border border-line text-lg tracking-widest focus:ring-2 focus:ring-brand-500 outline-none" />
+      <p id="pinErr" class="hidden text-coral text-sm font-medium" data-i18n="pin_wrong"></p>
+      <button class="w-full h-12 rounded-full bg-ink text-white font-semibold" data-i18n="pin_btn"></button>
+      <p class="text-xs text-muted" data-i18n="pin_hint"></p>
+    </form>
+  </section>
+
+  <section id="adminPanel" class="hidden max-w-7xl mx-auto px-5 py-8">
+    <!-- KPI -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden mb-8">
+      <div class="bg-white p-5"><p class="text-sm text-muted" data-i18n="kpi_today_bookings"></p><p id="kpi1" class="text-3xl font-semibold mt-1 tabular-nums"></p></div>
+      <div class="bg-white p-5"><p class="text-sm text-muted" data-i18n="kpi_new_bookings"></p><p id="kpi2" class="text-3xl font-semibold mt-1 tabular-nums"></p></div>
+      <div class="bg-white p-5"><p class="text-sm text-muted" data-i18n="kpi_new_requests"></p><p id="kpi3" class="text-3xl font-semibold mt-1 tabular-nums"></p></div>
+      <div class="bg-white p-5"><p class="text-sm text-muted" data-i18n="today_rev"></p><p id="kpi4" class="text-3xl font-semibold mt-1 tabular-nums"></p></div>
+    </div>
+
+    <!-- Tablar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div class="flex gap-2" role="tablist">
+        <button class="tab h-11 px-5 rounded-full border border-line bg-white font-semibold" data-tab="bookings" aria-selected="true"><span data-i18n="tab_bookings"></span> <span id="cntB" class="opacity-60"></span></button>
+        <button class="tab h-11 px-5 rounded-full border border-line bg-white font-semibold" data-tab="requests" aria-selected="false"><span data-i18n="tab_requests"></span> <span id="cntR" class="opacity-60"></span></button>
+        <button class="tab h-11 px-5 rounded-full border border-line bg-white font-semibold" data-tab="billing" aria-selected="false" data-i18n="tab_billing"></button>
+      </div>
+      <div class="flex gap-2 text-sm">
+        <button id="seedBtn" class="h-10 px-4 rounded-full border border-line bg-white hover:border-ink" data-i18n="seed_demo"></button>
+        <button id="clearBtn" class="h-10 px-4 rounded-full border border-line bg-white text-coral hover:border-coral" data-i18n="clear_all"></button>
+      </div>
+    </div>
+
+    <!-- TAB: QABULLAR -->
+    <div id="tab-bookings" class="tabPane">
+      <div class="flex flex-wrap gap-2 mb-4">
+        <select id="bkStatus" class="h-11 px-3 rounded-xl border border-line bg-white"></select>
+        <input id="bkDate" type="date" class="h-11 px-3 rounded-xl border border-line bg-white" />
+        <input id="bkSearch" type="search" data-i18n-ph="search" class="h-11 px-4 rounded-xl border border-line bg-white flex-1 min-w-[180px]" />
+        <button data-open-booking class="h-11 px-5 rounded-xl bg-coral text-white font-semibold" data-i18n="new_booking"></button>
+        <button id="bkCsv" class="h-11 px-4 rounded-xl border border-line bg-white" data-i18n="export_csv"></button>
+      </div>
+      <div class="bg-white border border-line rounded-2xl overflow-x-auto">
+        <table class="w-full text-sm min-w-[900px]">
+          <thead class="text-left text-muted border-b border-line">
+            <tr>
+              <th class="p-3 font-medium" data-i18n="date"></th><th class="p-3 font-medium" data-i18n="patient"></th>
+              <th class="p-3 font-medium" data-i18n="doctor"></th><th class="p-3 font-medium" data-i18n="f_note"></th>
+              <th class="p-3 font-medium" data-i18n="status"></th><th class="p-3 font-medium" data-i18n="payment"></th>
+              <th class="p-3 font-medium text-right" data-i18n="actions"></th>
+            </tr>
+          </thead>
+          <tbody id="bkBody" class="divide-y divide-line"></tbody>
+        </table>
+        <p id="bkEmpty" class="hidden p-10 text-center text-muted" data-i18n="no_data"></p>
+      </div>
+    </div>
+
+    <!-- TAB: ARIZALAR -->
+    <div id="tab-requests" class="tabPane hidden">
+      <div class="flex flex-wrap gap-2 mb-4">
+        <select id="rqStatus" class="h-11 px-3 rounded-xl border border-line bg-white"></select>
+        <input id="rqSearch" type="search" data-i18n-ph="search" class="h-11 px-4 rounded-xl border border-line bg-white flex-1 min-w-[180px]" />
+        <button id="rqCsv" class="h-11 px-4 rounded-xl border border-line bg-white" data-i18n="export_csv"></button>
+      </div>
+      <div class="bg-white border border-line rounded-2xl overflow-x-auto">
+        <table class="w-full text-sm min-w-[800px]">
+          <thead class="text-left text-muted border-b border-line">
+            <tr>
+              <th class="p-3 font-medium" data-i18n="created"></th><th class="p-3 font-medium" data-i18n="patient"></th>
+              <th class="p-3 font-medium" data-i18n="type"></th><th class="p-3 font-medium" data-i18n="message"></th>
+              <th class="p-3 font-medium" data-i18n="status"></th><th class="p-3 font-medium text-right" data-i18n="actions"></th>
+            </tr>
+          </thead>
+          <tbody id="rqBody" class="divide-y divide-line"></tbody>
+        </table>
+        <p id="rqEmpty" class="hidden p-10 text-center text-muted" data-i18n="no_data"></p>
+      </div>
+    </div>
+
+    <!-- TAB: HISOB-KITOB -->
+    <div id="tab-billing" class="tabPane hidden">
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <span class="text-sm text-muted" data-i18n="period"></span>
+        <select id="period" class="h-11 px-3 rounded-xl border border-line bg-white"></select>
+        <button id="txCsv" class="h-11 px-4 rounded-xl border border-line bg-white ml-auto" data-i18n="export_csv"></button>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden mb-6">
+        <div class="bg-white p-5"><p class="text-sm text-muted" data-i18n="income"></p><p id="sumIn" class="text-2xl font-semibold mt-1 text-brand-600 tabular-nums"></p></div>
+        <div class="bg-white p-5"><p class="text-sm text-muted" data-i18n="expense"></p><p id="sumOut" class="text-2xl font-semibold mt-1 text-coral tabular-nums"></p></div>
+        <div class="bg-white p-5"><p class="text-sm text-muted" data-i18n="profit"></p><p id="sumProfit" class="text-2xl font-semibold mt-1 tabular-nums"></p></div>
+        <div class="bg-white p-5"><p class="text-sm text-muted" data-i18n="unpaid"></p><p id="sumUnpaid" class="text-2xl font-semibold mt-1 tabular-nums"></p></div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6">
+        <!-- Yangi operatsiya -->
+        <form id="txForm" class="lg:col-span-4 bg-white border border-line rounded-2xl p-5 space-y-3 self-start">
+          <h3 class="font-display text-2xl font-semibold" data-i18n="add_tx"></h3>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer"><input type="radio" name="kind" value="income" class="peer sr-only" checked /><span class="block text-center h-11 leading-[44px] rounded-xl border border-line peer-checked:bg-brand-500 peer-checked:text-white peer-checked:border-brand-500 font-semibold" data-i18n="income"></span></label>
+            <label class="cursor-pointer"><input type="radio" name="kind" value="expense" class="peer sr-only" /><span class="block text-center h-11 leading-[44px] rounded-xl border border-line peer-checked:bg-coral peer-checked:text-white peer-checked:border-coral font-semibold" data-i18n="expense"></span></label>
+          </div>
+          <label class="block incomeOnly"><span class="text-sm font-medium" data-i18n="link_booking"></span>
+            <select id="txBooking" name="bookingId" class="mt-1 w-full h-11 px-3 rounded-xl border border-line bg-white"></select></label>
+          <label class="block incomeOnly"><span class="text-sm font-medium" data-i18n="doctor"></span>
+            <select id="txDoctor" name="doctor" class="mt-1 w-full h-11 px-3 rounded-xl border border-line bg-white"></select></label>
+          <label class="block expenseOnly hidden"><span class="text-sm font-medium" data-i18n="category"></span>
+            <select id="txCat" name="category" class="mt-1 w-full h-11 px-3 rounded-xl border border-line bg-white"></select></label>
+          <label class="block"><span class="text-sm font-medium" data-i18n="description"></span>
+            <input id="txDesc" name="desc" required class="mt-1 w-full h-11 px-4 rounded-xl border border-line" /></label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="block"><span class="text-sm font-medium" data-i18n="amount"></span>
+              <input id="txAmount" name="amount" type="number" min="1" step="any" required class="mt-1 w-full h-11 px-3 rounded-xl border border-line tabular-nums" /></label>
+            <label class="block"><span class="text-sm font-medium" data-i18n="date"></span>
+              <input id="txDate" name="date" type="date" required class="mt-1 w-full h-11 px-3 rounded-xl border border-line" /></label>
+          </div>
+          <label class="block"><span class="text-sm font-medium" data-i18n="method"></span>
+            <select id="txMethod" name="method" class="mt-1 w-full h-11 px-3 rounded-xl border border-line bg-white"></select></label>
+          <button class="w-full h-12 rounded-full bg-ink text-white font-semibold" data-i18n="save"></button>
+        </form>
+
+        <div class="lg:col-span-8 space-y-6">
+          <div class="bg-white border border-line rounded-2xl overflow-x-auto">
+            <table class="w-full text-sm min-w-[640px]">
+              <thead class="text-left text-muted border-b border-line">
+                <tr><th class="p-3 font-medium" data-i18n="date"></th><th class="p-3 font-medium" data-i18n="description"></th>
+                  <th class="p-3 font-medium" data-i18n="doctor"></th><th class="p-3 font-medium" data-i18n="method"></th>
+                  <th class="p-3 font-medium text-right" data-i18n="amount"></th><th class="p-3"></th></tr>
+              </thead>
+              <tbody id="txBody" class="divide-y divide-line"></tbody>
+            </table>
+            <p id="txEmpty" class="hidden p-10 text-center text-muted" data-i18n="no_data"></p>
+          </div>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white border border-line rounded-2xl p-5"><h4 class="font-semibold mb-3" data-i18n="by_doctor"></h4><ul id="byDoctor" class="space-y-2 text-sm"></ul></div>
+            <div class="bg-white border border-line rounded-2xl p-5"><h4 class="font-semibold mb-3" data-i18n="by_method"></h4><ul id="byMethod" class="space-y-2 text-sm"></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     3) QABULGA YOZILISH OYNASI (umumiy)
+     ============================================================ -->
+<dialog id="booking" class="rounded-3xl p-0 w-[min(560px,94vw)] backdrop:bg-ink/60">
+  <form id="bookingForm" class="p-7 space-y-4">
+    <div class="flex justify-between items-start">
+      <div>
+        <h3 class="font-display text-3xl font-semibold" data-i18n="bk_title"></h3>
+        <p class="text-muted text-sm mt-1" data-i18n="bk_sub"></p>
+      </div>
+      <button type="button" data-close class="w-10 h-10 rounded-full hover:bg-paper text-xl" aria-label="Close">×</button>
+    </div>
+    <label class="block"><span class="text-sm font-medium" data-i18n="f_name"></span>
+      <input name="name" required class="mt-1 w-full h-11 px-4 rounded-xl border border-line focus:ring-2 focus:ring-brand-500 outline-none" /></label>
+    <label class="block"><span class="text-sm font-medium" data-i18n="f_phone"></span>
+      <input name="phone" required type="tel" placeholder="+998 __ ___ __ __" pattern="[+0-9 ()-]{9,}" class="mt-1 w-full h-11 px-4 rounded-xl border border-line focus:ring-2 focus:ring-brand-500 outline-none" /></label>
+    <div class="grid sm:grid-cols-2 gap-4">
+      <label class="block"><span class="text-sm font-medium" data-i18n="f_spec"></span>
+        <select name="spec" id="bSpec" class="mt-1 w-full h-11 px-3 rounded-xl border border-line bg-white"></select></label>
+      <label class="block"><span class="text-sm font-medium" data-i18n="doctor"></span>
+        <select name="doctor" id="bDoc" class="mt-1 w-full h-11 px-3 rounded-xl border border-line bg-white"></select></label>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-4">
+      <label class="block"><span class="text-sm font-medium" data-i18n="date"></span>
+        <input name="date" id="bDate" type="date" required class="mt-1 w-full h-11 px-3 rounded-xl border border-line" /></label>
+      <label class="block"><span class="text-sm font-medium" data-i18n="time"></span>
+        <select name="time" required class="mt-1 w-full h-11 px-3 rounded-xl border border-line bg-white" id="bTime"></select></label>
+    </div>
+    <label class="block"><span class="text-sm font-medium" data-i18n="f_note"></span>
+      <textarea name="note" rows="2" class="mt-1 w-full px-4 py-2 rounded-xl border border-line"></textarea></label>
+    <button class="w-full h-12 rounded-full bg-coral hover:bg-[#cc4f3a] text-white font-semibold" data-i18n="f_submit"></button>
+  </form>
+  <div id="bookingDone" class="hidden p-10 text-center">
+    <div class="w-14 h-14 rounded-full bg-brand-500 text-white grid place-items-center text-2xl mx-auto">✓</div>
+    <h3 class="font-display text-3xl font-semibold mt-4" data-i18n="done_title"></h3>
+    <p id="doneText" class="text-muted mt-2"></p>
+    <button data-close class="mt-6 h-11 px-6 rounded-full bg-ink text-white font-semibold" data-i18n="close"></button>
+  </div>
+</dialog>
+
+<script>
+/* =====================================================================
+   SOZLAMALAR — shu yerni o'zingizga moslang
+   ===================================================================== */
+const ADMIN_PIN = '1234';   // Admin panel PIN kodi (o'zgartiring!)
+const CURRENCY  = { uz:"so'm", ru:'сум', en:'UZS' };
+
+/* =====================================================================
+   TARJIMALAR (UZ / RU / EN)
+   ===================================================================== */
+const I18N = {
+uz: {
+  topbar_hours:"Du–Sha: 08:00–20:00 · Yakshanba: 09:00–15:00", topbar_emergency:"Tez yordam", topbar_reception:"Qabulxona",
+  nav_specs:"Yo'nalishlar", nav_doctors:"Shifokorlar", nav_prices:"Narxlar", nav_faq:"Savollar", nav_contact:"Aloqa", nav_admin:"Admin panel",
+  book_btn:"Qabulga yozilish", hero_kicker:"Ko'p tarmoqli oilaviy klinika",
+  hero_title_a:"Tishdan tortib yurakkacha —", hero_title_b:"barcha shifokorlar", hero_title_c:" bir binoda.",
+  hero_sub:"Stomatolog, logoped, pediatr, kardiolog, nevrolog va yana o'nlab mutaxassislar. Kerakli shifokorni toping va onlayn qabulga yoziling.",
+  hero_ph:"Masalan: tish, logoped, bosh og'rig'i…", hero_find:"Shifokor topish", popular:"Ko'p qidiriladi:",
+  today_free:"Bugun bo'sh vaqtlar", all_doctors:"Barcha shifokorlar →",
+  specs_title:"Barcha yo'nalishlar", specs_sub:"Yo'nalishni bosing — shu sohadagi shifokorlar ko'rsatiladi.", specs_count:"ta mutaxassislik", doctors_word:"shifokor",
+  doctors_title:"Shifokorlar", doc_search_ph:"Ism yoki mutaxassislik…", all:"Hammasi", empty:"Hech narsa topilmadi. Boshqa so'z bilan qidirib ko'ring.",
+  exp:"Tajriba", years:"yil", visit_price:"Qabul narxi",
+  prices_title:"Narxlar", prices_sub:"Asosiy xizmatlar narxi. To'liq prays-list qabulxonada.", prices_note:"* Narxlar namuna sifatida berilgan.",
+  service:"Xizmat", price_col:"Narx (so'm)", faq_title:"Ko'p so'raladigan savollar",
+  address:"Manzil", address_text:"Toshkent sh., Yunusobod tumani, Amir Temur ko'chasi, 100-uy. Mo'ljal: metro \"Bodomzor\"",
+  hours:"Ish vaqti", hours_text:"Dushanba–Shanba: 08:00–20:00\nYakshanba: 09:00–15:00\nLaboratoriya: 07:30 dan",
+  request_title:"Ariza qoldirish", request_sub:"Savol, qayta qo'ng'iroq yoki taklif — biz albatta javob beramiz.",
+  req_cb:"Qayta qo'ng'iroq", req_q:"Savol", req_complaint:"Shikoyat / taklif", req_send:"Yuborish", req_done:"Rahmat! Arizangiz qabul qilindi.",
+  footer_rights:"Barcha huquqlar himoyalangan.",
+  bk_title:"Qabulga yozilish", bk_sub:"Operator 15 daqiqa ichida qo'ng'iroq qiladi.",
+  f_name:"Ism familiya *", f_phone:"Telefon *", f_spec:"Yo'nalish", f_note:"Shikoyat / izoh", f_submit:"Yozilish",
+  done_title:"Qabul band qilindi", done_text:"{name}, siz {date} kuni soat {time} da {doc} qabuliga yozildingiz.", close:"Yopish",
+  adm_title:"Boshqaruv paneli", adm_back:"← Saytga", logout:"Chiqish",
+  pin_title:"Admin kirish", pin_ph:"PIN kod", pin_btn:"Kirish", pin_wrong:"PIN noto'g'ri", pin_hint:"Standart PIN: 1234. Kod ichida ADMIN_PIN ni o'zgartiring.",
+  kpi_today_bookings:"Bugungi qabullar", kpi_new_bookings:"Yangi qabullar", kpi_new_requests:"Yangi arizalar", today_rev:"Bugungi tushum",
+  tab_bookings:"Qabullar", tab_requests:"Arizalar", tab_billing:"Hisob-kitob",
+  seed_demo:"Namuna ma'lumot", clear_all:"Hammasini tozalash", confirm_clear:"Barcha qabullar, arizalar va hisob-kitob o'chiriladi. Davom etasizmi?",
+  confirm_delete:"Rostdan o'chirilsinmi?", new_booking:"+ Yangi qabul", export_csv:"Excel (CSV)",
+  search:"Qidirish…", date:"Sana", time:"Vaqt", patient:"Bemor", doctor:"Shifokor", status:"Holat", payment:"To'lov", actions:"Amallar",
+  created:"Kelgan vaqti", type:"Turi", message:"Xabar", no_data:"Hozircha ma'lumot yo'q",
+  st_all:"Barcha holatlar", st_new:"Yangi", st_confirmed:"Tasdiqlangan", st_done:"Bajarildi", st_cancelled:"Bekor qilingan", st_processed:"Ko'rib chiqildi",
+  act_confirm:"Tasdiqlash", act_done:"Bajarildi", act_cancel:"Bekor", act_delete:"O'chirish", act_pay:"To'lov olish", act_process:"Ko'rib chiqildi", act_call:"Qo'ng'iroq",
+  paid:"To'langan", not_paid:"To'lanmagan",
+  period:"Davr:", p_today:"Bugun", p_week:"So'nggi 7 kun", p_month:"Shu oy", p_all:"Butun vaqt",
+  income:"Kirim", expense:"Chiqim", profit:"Foyda", unpaid:"To'lanmagan qabullar",
+  add_tx:"Yangi operatsiya", link_booking:"Qabulga bog'lash", no_link:"— bog'lanmagan —", category:"Toifa", description:"Izoh", amount:"Summa", method:"To'lov usuli", save:"Saqlash",
+  by_doctor:"Shifokorlar bo'yicha tushum", by_method:"To'lov usullari bo'yicha",
+  m_cash:"Naqd", m_card:"Karta (Uzcard/Humo)", m_click:"Click", m_payme:"Payme", m_transfer:"Bank o'tkazmasi",
+  c_rent:"Ijara", c_salary:"Ish haqi", c_supplies:"Dori va materiallar", c_utilities:"Kommunal", c_other:"Boshqa",
+  seeded:"Namuna ma'lumotlar qo'shildi", visit:"Qabul",
+},
+ru: {
+  topbar_hours:"Пн–Сб: 08:00–20:00 · Вс: 09:00–15:00", topbar_emergency:"Скорая помощь", topbar_reception:"Регистратура",
+  nav_specs:"Направления", nav_doctors:"Врачи", nav_prices:"Цены", nav_faq:"Вопросы", nav_contact:"Контакты", nav_admin:"Админ-панель",
+  book_btn:"Записаться", hero_kicker:"Многопрофильная семейная клиника",
+  hero_title_a:"От зубов до сердца —", hero_title_b:"все врачи", hero_title_c:" в одном здании.",
+  hero_sub:"Стоматолог, логопед, педиатр, кардиолог, невролог и ещё десятки специалистов. Найдите нужного врача и запишитесь онлайн.",
+  hero_ph:"Например: зуб, логопед, головная боль…", hero_find:"Найти врача", popular:"Часто ищут:",
+  today_free:"Свободно сегодня", all_doctors:"Все врачи →",
+  specs_title:"Все направления", specs_sub:"Нажмите на направление — покажем врачей этой специальности.", specs_count:"специальностей", doctors_word:"врач.",
+  doctors_title:"Врачи", doc_search_ph:"Имя или специальность…", all:"Все", empty:"Ничего не найдено. Попробуйте другой запрос.",
+  exp:"Стаж", years:"лет", visit_price:"Стоимость приёма",
+  prices_title:"Цены", prices_sub:"Стоимость основных услуг. Полный прайс-лист — в регистратуре.", prices_note:"* Цены указаны для примера.",
+  service:"Услуга", price_col:"Цена (сум)", faq_title:"Частые вопросы",
+  address:"Адрес", address_text:"г. Ташкент, Юнусабадский р-н, ул. Амира Темура, 100. Ориентир: метро «Бодомзор»",
+  hours:"Время работы", hours_text:"Понедельник–Суббота: 08:00–20:00\nВоскресенье: 09:00–15:00\nЛаборатория: с 07:30",
+  request_title:"Оставить заявку", request_sub:"Вопрос, обратный звонок или предложение — мы обязательно ответим.",
+  req_cb:"Обратный звонок", req_q:"Вопрос", req_complaint:"Жалоба / предложение", req_send:"Отправить", req_done:"Спасибо! Ваша заявка принята.",
+  footer_rights:"Все права защищены.",
+  bk_title:"Запись на приём", bk_sub:"Оператор перезвонит в течение 15 минут.",
+  f_name:"Имя и фамилия *", f_phone:"Телефон *", f_spec:"Направление", f_note:"Жалоба / комментарий", f_submit:"Записаться",
+  done_title:"Вы записаны", done_text:"{name}, вы записаны на {date} в {time} к врачу {doc}.", close:"Закрыть",
+  adm_title:"Панель управления", adm_back:"← На сайт", logout:"Выйти",
+  pin_title:"Вход для админа", pin_ph:"PIN-код", pin_btn:"Войти", pin_wrong:"Неверный PIN", pin_hint:"PIN по умолчанию: 1234. Измените ADMIN_PIN в коде.",
+  kpi_today_bookings:"Приёмы сегодня", kpi_new_bookings:"Новые записи", kpi_new_requests:"Новые заявки", today_rev:"Выручка сегодня",
+  tab_bookings:"Приёмы", tab_requests:"Заявки", tab_billing:"Бухгалтерия",
+  seed_demo:"Демо-данные", clear_all:"Очистить всё", confirm_clear:"Все приёмы, заявки и финансы будут удалены. Продолжить?",
+  confirm_delete:"Точно удалить?", new_booking:"+ Новый приём", export_csv:"Excel (CSV)",
+  search:"Поиск…", date:"Дата", time:"Время", patient:"Пациент", doctor:"Врач", status:"Статус", payment:"Оплата", actions:"Действия",
+  created:"Поступила", type:"Тип", message:"Сообщение", no_data:"Пока нет данных",
+  st_all:"Все статусы", st_new:"Новая", st_confirmed:"Подтверждена", st_done:"Выполнена", st_cancelled:"Отменена", st_processed:"Обработана",
+  act_confirm:"Подтвердить", act_done:"Выполнено", act_cancel:"Отменить", act_delete:"Удалить", act_pay:"Принять оплату", act_process:"Обработано", act_call:"Позвонить",
+  paid:"Оплачено", not_paid:"Не оплачено",
+  period:"Период:", p_today:"Сегодня", p_week:"Последние 7 дней", p_month:"Этот месяц", p_all:"Всё время",
+  income:"Доход", expense:"Расход", profit:"Прибыль", unpaid:"Неоплаченные приёмы",
+  add_tx:"Новая операция", link_booking:"Привязать к приёму", no_link:"— без привязки —", category:"Категория", description:"Описание", amount:"Сумма", method:"Способ оплаты", save:"Сохранить",
+  by_doctor:"Выручка по врачам", by_method:"По способам оплаты",
+  m_cash:"Наличные", m_card:"Карта (Uzcard/Humo)", m_click:"Click", m_payme:"Payme", m_transfer:"Банковский перевод",
+  c_rent:"Аренда", c_salary:"Зарплата", c_supplies:"Лекарства и материалы", c_utilities:"Коммунальные", c_other:"Прочее",
+  seeded:"Демо-данные добавлены", visit:"Приём",
+},
+en: {
+  topbar_hours:"Mon–Sat: 08:00–20:00 · Sun: 09:00–15:00", topbar_emergency:"Emergency", topbar_reception:"Reception",
+  nav_specs:"Departments", nav_doctors:"Doctors", nav_prices:"Prices", nav_faq:"FAQ", nav_contact:"Contact", nav_admin:"Admin panel",
+  book_btn:"Book a visit", hero_kicker:"Multi-specialty family clinic",
+  hero_title_a:"From teeth to heart —", hero_title_b:"every doctor", hero_title_c:" under one roof.",
+  hero_sub:"Dentists, speech therapists, pediatricians, cardiologists, neurologists and dozens more. Find the right doctor and book online.",
+  hero_ph:"e.g. tooth, speech therapist, headache…", hero_find:"Find a doctor", popular:"Popular:",
+  today_free:"Available today", all_doctors:"All doctors →",
+  specs_title:"All departments", specs_sub:"Click a department to see its doctors.", specs_count:"specialties", doctors_word:"doctors",
+  doctors_title:"Doctors", doc_search_ph:"Name or specialty…", all:"All", empty:"Nothing found. Try a different search.",
+  exp:"Experience", years:"yrs", visit_price:"Visit fee",
+  prices_title:"Prices", prices_sub:"Main services. Full price list available at reception.", prices_note:"* Prices are examples.",
+  service:"Service", price_col:"Price (UZS)", faq_title:"Frequently asked questions",
+  address:"Address", address_text:"100 Amir Temur St., Yunusabad district, Tashkent. Landmark: Bodomzor metro",
+  hours:"Opening hours", hours_text:"Monday–Saturday: 08:00–20:00\nSunday: 09:00–15:00\nLaboratory: from 07:30",
+  request_title:"Send a request", request_sub:"A question, a callback or feedback — we always respond.",
+  req_cb:"Callback", req_q:"Question", req_complaint:"Complaint / feedback", req_send:"Send", req_done:"Thank you! Your request has been received.",
+  footer_rights:"All rights reserved.",
+  bk_title:"Book an appointment", bk_sub:"Our operator will call you within 15 minutes.",
+  f_name:"Full name *", f_phone:"Phone *", f_spec:"Department", f_note:"Complaint / note", f_submit:"Book",
+  done_title:"You're booked", done_text:"{name}, you're booked for {date} at {time} with {doc}.", close:"Close",
+  adm_title:"Dashboard", adm_back:"← To site", logout:"Log out",
+  pin_title:"Admin login", pin_ph:"PIN code", pin_btn:"Log in", pin_wrong:"Wrong PIN", pin_hint:"Default PIN: 1234. Change ADMIN_PIN in the code.",
+  kpi_today_bookings:"Today's visits", kpi_new_bookings:"New bookings", kpi_new_requests:"New requests", today_rev:"Today's revenue",
+  tab_bookings:"Appointments", tab_requests:"Requests", tab_billing:"Accounting",
+  seed_demo:"Demo data", clear_all:"Clear all", confirm_clear:"All appointments, requests and finances will be deleted. Continue?",
+  confirm_delete:"Delete this item?", new_booking:"+ New appointment", export_csv:"Excel (CSV)",
+  search:"Search…", date:"Date", time:"Time", patient:"Patient", doctor:"Doctor", status:"Status", payment:"Payment", actions:"Actions",
+  created:"Received", type:"Type", message:"Message", no_data:"No data yet",
+  st_all:"All statuses", st_new:"New", st_confirmed:"Confirmed", st_done:"Completed", st_cancelled:"Cancelled", st_processed:"Processed",
+  act_confirm:"Confirm", act_done:"Complete", act_cancel:"Cancel", act_delete:"Delete", act_pay:"Take payment", act_process:"Mark processed", act_call:"Call",
+  paid:"Paid", not_paid:"Unpaid",
+  period:"Period:", p_today:"Today", p_week:"Last 7 days", p_month:"This month", p_all:"All time",
+  income:"Income", expense:"Expense", profit:"Profit", unpaid:"Unpaid visits",
+  add_tx:"New transaction", link_booking:"Link to appointment", no_link:"— not linked —", category:"Category", description:"Description", amount:"Amount", method:"Payment method", save:"Save",
+  by_doctor:"Revenue by doctor", by_method:"By payment method",
+  m_cash:"Cash", m_card:"Card (Uzcard/Humo)", m_click:"Click", m_payme:"Payme", m_transfer:"Bank transfer",
+  c_rent:"Rent", c_salary:"Salaries", c_supplies:"Medicine & supplies", c_utilities:"Utilities", c_other:"Other",
+  seeded:"Demo data added", visit:"Visit",
+},
+};
+
+/* =====================================================================
+   MA'LUMOTLAR: yo'nalishlar, shifokorlar, narxlar, savollar
+   ===================================================================== */
+const S = (id, uz, ru, en, duz, dru, den, keys) => ({ id, name:{uz,ru,en}, desc:{uz:duz,ru:dru,en:den}, keys });
+const SPECS = [
+  S('stomatolog','Stomatolog','Стоматолог','Dentist',"Tish davolash, plomba, tozalash, protez",'Лечение зубов, пломбы, чистка, протезы','Fillings, cleaning, dentures','tish зуб tooth teeth'),
+  S('ortodont','Ortodont','Ортодонт','Orthodontist',"Breket, tishlarni tekislash",'Брекеты, исправление прикуса','Braces, bite correction','tish breket брекеты braces'),
+  S('logoped','Logoped','Логопед','Speech therapist',"Nutq rivoji, duduqlanish, talaffuz",'Развитие речи, заикание, произношение','Speech development, stuttering','nutq речь speech bola'),
+  S('defektolog','Defektolog','Дефектолог','Special-needs educator',"Rivojlanishda orqada qolgan bolalar",'Дети с задержкой развития','Children with developmental delays','bola ребенок child'),
+  S('pediatr','Pediatr','Педиатр','Pediatrician',"Bolalar shifokori, 0–18 yosh",'Детский врач, 0–18 лет','Children 0–18 years','bola isitma ребенок child'),
+  S('terapevt','Terapevt','Терапевт','General practitioner',"Umumiy ko'rik, shamollash",'Общий осмотр, простуда','Check-ups, colds, referrals','isitma shamollash простуда cold'),
+  S('kardiolog','Kardiolog','Кардиолог','Cardiologist',"Yurak, qon bosimi, EKG",'Сердце, давление, ЭКГ','Heart, blood pressure, ECG','yurak bosim сердце heart'),
+  S('nevrolog','Nevrolog','Невролог','Neurologist',"Bosh va bel og'rig'i, uyqusizlik",'Головная боль, боль в спине, бессонница','Headache, back pain, insomnia',"bosh og'rig'i голова headache"),
+  S('lor','LOR','ЛОР','ENT specialist',"Quloq, tomoq, burun",'Ухо, горло, нос','Ear, nose and throat','quloq tomoq ухо горло ear throat'),
+  S('oftalmolog',"Oftalmolog (ko'z)",'Офтальмолог','Ophthalmologist',"Ko'rish tekshiruvi, ko'zoynak",'Проверка зрения, подбор очков','Eye exams, glasses',"ko'z глаз eye"),
+  S('dermatolog','Dermatolog','Дерматолог','Dermatologist',"Teri, toshma, akne",'Кожа, сыпь, акне','Skin, rashes, acne','teri кожа skin'),
+  S('ginekolog','Ginekolog','Гинеколог','Gynecologist',"Ayollar salomatligi, homiladorlik",'Женское здоровье, беременность',"Women's health, pregnancy",'ayol женщина women'),
+  S('urolog','Urolog','Уролог','Urologist',"Siydik yo'llari, erkaklar salomatligi",'Мочевыводящие пути, мужское здоровье',"Urinary tract, men's health",'siydik почки urinary'),
+  S('endokrinolog','Endokrinolog','Эндокринолог','Endocrinologist',"Qandli diabet, qalqonsimon bez",'Диабет, щитовидная железа','Diabetes, thyroid','qand диабет diabetes'),
+  S('gastroenterolog','Gastroenterolog','Гастроэнтеролог','Gastroenterologist',"Oshqozon, ichak, jigar",'Желудок, кишечник, печень','Stomach, bowel, liver','oshqozon желудок stomach'),
+  S('travmatolog','Travmatolog-ortoped','Травматолог-ортопед','Orthopedic surgeon',"Suyak, bo'g'im, sinish",'Кости, суставы, переломы','Bones, joints, fractures',"suyak кость bone"),
+  S('xirurg','Xirurg','Хирург','Surgeon',"Jarrohlik ko'rik va amaliyotlar",'Хирургический осмотр и операции','Surgical consults and procedures','operatsiya операция surgery'),
+  S('psixolog','Psixolog','Психолог','Psychologist',"Stress, xavotir, oilaviy maslahat",'Стресс, тревога, семейная терапия','Stress, anxiety, family counseling','stress стресс'),
+  S('psixiatr','Psixiatr','Психиатр','Psychiatrist',"Depressiya, ruhiy holat",'Депрессия, психическое здоровье','Depression, mental health','depressiya депрессия depression'),
+  S('pulmonolog','Pulmonolog','Пульмонолог','Pulmonologist',"O'pka, astma, yo'tal",'Лёгкие, астма, кашель','Lungs, asthma, cough',"yo'tal кашель cough"),
+  S('allergolog','Allergolog','Аллерголог','Allergist',"Allergiya testlari va davolash",'Аллергопробы и лечение','Allergy tests and treatment','allergiya аллергия allergy'),
+  S('revmatolog','Revmatolog','Ревматолог','Rheumatologist',"Bo'g'im yallig'lanishi, artrit",'Воспаление суставов, артрит','Joint inflammation, arthritis','artrit артрит arthritis'),
+  S('nefrolog','Nefrolog','Нефролог','Nephrologist',"Buyrak kasalliklari",'Заболевания почек','Kidney disease','buyrak почки kidney'),
+  S('onkolog','Onkolog','Онколог','Oncologist',"O'smalarni erta aniqlash",'Ранняя диагностика опухолей','Early tumor detection','osma опухоль tumor'),
+  S('reabilitolog','Reabilitolog / massaj','Реабилитолог / массаж','Rehab & massage',"Fizioterapiya, LFK, massaj",'Физиотерапия, ЛФК, массаж','Physiotherapy, exercise, massage','massaj массаж massage'),
+  S('diyetolog','Diyetolog','Диетолог','Dietitian',"Ozish, to'g'ri ovqatlanish",'Похудение, правильное питание','Weight loss, nutrition','ozish похудение diet'),
+  S('uzi','UZI diagnostika','УЗИ-диагностика','Ultrasound',"Ultratovush tekshiruvi",'Ультразвуковое исследование','Ultrasound scans','uzi узи ultrasound'),
+  S('laboratoriya','Laboratoriya','Лаборатория','Laboratory',"Qon, siydik va boshqa tahlillar",'Анализы крови, мочи и другие','Blood, urine and other tests','tahlil анализ test'),
+];
+
+const DOCTORS = [
+  ['Aziz Karimov','stomatolog',12],['Nilufar Rahimova','stomatolog',8],['Sardor Aliyev','ortodont',10],
+  ['Dilnoza Yusupova','logoped',9],['Madina Tosheva','logoped',6],['Gulnora Saidova','defektolog',11],
+  ['Shahnoza Ergasheva','pediatr',15],['Bobur Xasanov','pediatr',7],['Rustam Nazarov','terapevt',20],
+  ['Feruza Abdullayeva','kardiolog',18],['Jasur Mirzayev','nevrolog',13],['Kamola Usmonova','lor',10],
+  ['Otabek Qodirov','oftalmolog',14],['Zarina Sobirova','dermatolog',9],['Malika Ismoilova','ginekolog',16],
+  ['Akmal Tursunov','urolog',12],['Laylo Hamidova','endokrinolog',11],['Sherzod Raximov','gastroenterolog',10],
+  ["Davron Yo'ldoshev",'travmatolog',17],['Anvar Sultonov','xirurg',22],['Sevara Komilova','psixolog',8],
+  ["Ulug'bek Nurmatov",'psixiatr',14],['Muhabbat Olimova','pulmonolog',12],["Nodira Jo'rayeva",'allergolog',9],
+  ['Ikrom Salimov','revmatolog',15],['Barno Qosimova','nefrolog',13],['Farhod Ahmedov','onkolog',19],
+  ['Temur Ganiyev','reabilitolog',7],['Mohira Xolmatova','diyetolog',6],['Asal Normatova','uzi',10],
+  ['Lola Mamatova','laboratoriya',12],
+].map(([name, spec, exp], i) => ({ id:i, name, spec, exp, price: 120000 + (i % 5) * 30000 }));
+
+const PRICES = [
+  [{uz:'Terapevt konsultatsiyasi',ru:'Консультация терапевта',en:'GP consultation'},'120 000'],
+  [{uz:'Tish davolash (plomba)',ru:'Лечение зуба (пломба)',en:'Tooth filling'},'250 000+'],
+  [{uz:'Professional tish tozalash',ru:'Профессиональная чистка зубов',en:'Professional teeth cleaning'},'300 000'],
+  [{uz:"Logoped mashg'uloti (45 daq.)",ru:'Занятие с логопедом (45 мин)',en:'Speech therapy session (45 min)'},'150 000'],
+  [{uz:"Pediatr ko'rigi",ru:'Осмотр педиатра',en:'Pediatric check-up'},'130 000'],
+  [{uz:'EKG + kardiolog',ru:'ЭКГ + кардиолог',en:'ECG + cardiologist'},'220 000'],
+  [{uz:"UZI (qorin bo'shlig'i)",ru:'УЗИ брюшной полости',en:'Abdominal ultrasound'},'180 000'],
+  [{uz:'Umumiy qon tahlili',ru:'Общий анализ крови',en:'Complete blood count'},'45 000'],
+];
+
+const FAQ = [
+  [{uz:'Onlayn yozilish bepulmi?',ru:'Онлайн-запись бесплатная?',en:'Is online booking free?'},
+   {uz:"Ha. To'lov faqat qabul kuni klinikada amalga oshiriladi.",ru:'Да. Оплата производится только в день приёма в клинике.',en:'Yes. You pay only at the clinic on the day of your visit.'}],
+  [{uz:'Bolalar uchun shifokorlar bormi?',ru:'Есть ли детские врачи?',en:'Do you have doctors for children?'},
+   {uz:'Ha — pediatr, logoped, defektolog va bolalar stomatologi qabul qiladi.',ru:'Да — педиатр, логопед, дефектолог и детский стоматолог.',en:'Yes — pediatrician, speech therapist, special-needs educator and pediatric dentist.'}],
+  [{uz:"Qanday to'lov usullari bor?",ru:'Какие способы оплаты?',en:'What payment methods do you accept?'},
+   {uz:'Naqd, Uzcard, Humo, Click va Payme.',ru:'Наличные, Uzcard, Humo, Click и Payme.',en:'Cash, Uzcard, Humo, Click and Payme.'}],
+  [{uz:"Qabulni bekor qilsam bo'ladimi?",ru:'Можно ли отменить запись?',en:'Can I cancel my appointment?'},
+   {uz:"Albatta. Qabuldan kamida 2 soat oldin qo'ng'iroq qiling.",ru:'Конечно. Позвоните минимум за 2 часа до приёма.',en:'Of course. Please call at least 2 hours in advance.'}],
+];
+
+const TIMES = ['09:00','09:30','10:00','10:30','11:00','11:30','14:00','14:30','15:00','15:30','16:00','17:00'];
+const METHODS = ['cash','card','click','payme','transfer'];
+const EXP_CATS = ['rent','salary','supplies','utilities','other'];
+const REQ_TYPES = ['cb','q','complaint'];
+
+/* =====================================================================
+   YORDAMCHI FUNKSIYALAR
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+let lang = localStorage.getItem('clinic_lang') || 'uz';
+const t = k => (I18N[lang] && I18N[lang][k]) ?? I18N.uz[k] ?? k;
+const L = obj => obj[lang] || obj.uz;
+const specName = id => { const s = SPECS.find(x => x.id === id); return s ? L(s.name) : id; };
+const docById = id => DOCTORS.find(d => d.id === +id);
+const initials = n => n.split(' ').map(w => w[0]).join('').slice(0,2);
+const money = n => (Math.round(+n || 0)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ' + CURRENCY[lang];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isoDate = d => { const z = new Date(d - d.getTimezoneOffset()*60000); return z.toISOString().slice(0,10); };
+const todayISO = () => isoDate(new Date());
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const store = {
+  get: k => { try { return JSON.parse(localStorage.getItem('clinic_' + k)) || []; } catch { return []; } },
+  set: (k, v) => localStorage.setItem('clinic_' + k, JSON.stringify(v)),
+};
+function downloadCSV(name, rows) {
+  const csv = '\uFEFF' + rows.map(r => r.map(c => '"' + String(c ?? '').replace(/"/g,'""') + '"').join(';')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+
+/* =====================================================================
+   TIL ALMASHTIRISH
+   ===================================================================== */
+function applyStatic() {
+  document.documentElement.lang = lang;
+  document.title = 'Shifo Plus — ' + t('hero_kicker');
+  $$('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+  $$('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
+  $$('.langSwitch').forEach(box => {
+    box.className = box.className.replace(/\bgap-\S+/g,'') + ' gap-1';
+    box.innerHTML = ['uz','ru','en'].map(l =>
+      `<button class="lang h-9 w-10 rounded-full border border-current/20 text-xs font-bold uppercase opacity-90 hover:opacity-100" data-lang="${l}" aria-pressed="${l===lang}">${l}</button>`).join('');
+  });
+  $$('.yearNow').forEach(el => el.textContent = new Date().getFullYear());
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-lang]'); if (!b) return;
+  lang = b.dataset.lang; localStorage.setItem('clinic_lang', lang); renderAll();
+});
+
+/* =====================================================================
+   OMMAVIY SAYT
+   ===================================================================== */
+let activeSpec = 'all';
+
+function renderPublic() {
+  $('#specCount').textContent = SPECS.length;
+  $('#specGrid').innerHTML = SPECS.map(s => {
+    const n = DOCTORS.filter(d => d.spec === s.id).length;
+    return `<button data-spec="${s.id}" class="text-left p-5 border-r border-b border-line hover:bg-brand-50 focus:bg-brand-50 outline-none transition group">
+      <div class="flex justify-between items-baseline gap-2">
+        <span class="font-semibold text-lg group-hover:text-brand-600">${L(s.name)}</span>
+        <span class="text-xs text-muted whitespace-nowrap">${n} ${t('doctors_word')}</span>
+      </div>
+      <p class="text-sm text-muted mt-1">${L(s.desc)}</p></button>`;
+  }).join('');
+
+  $('#popularTags').innerHTML = `<span class="text-muted">${t('popular')}</span>` +
+    ['stomatolog','logoped','pediatr','kardiolog','nevrolog'].map(id =>
+      `<button data-spec="${id}" class="underline decoration-line underline-offset-4 hover:text-brand-600">${specName(id)}</button>`).join('');
+
+  const now = new Date();
+  $('#todayLabel').textContent = now.toLocaleDateString({uz:'uz-UZ',ru:'ru-RU',en:'en-GB'}[lang], {day:'numeric', month:'long'});
+  $('#todaySlots').innerHTML = [0,3,6,9,10].map((i, k) => {
+    const d = DOCTORS[i];
+    return `<li class="py-3 flex justify-between items-center gap-3">
+      <div><p class="font-semibold">${d.name}</p><p class="text-sm text-muted">${specName(d.spec)}</p></div>
+      <button data-book="${d.id}" data-time="${TIMES[k*2+1]}" class="text-sm font-semibold px-3 h-9 rounded-full bg-brand-50 text-brand-700 hover:bg-brand-100">${TIMES[k*2+1]}</button></li>`;
+  }).join('');
+
+  $('#priceBody').innerHTML = PRICES.map(([n,p]) =>
+    `<tr class="border-b border-white/10"><td class="py-3">${L(n)}</td><td class="py-3 text-right font-semibold tabular-nums">${p}</td></tr>`).join('');
+
+  $('#faq').innerHTML = FAQ.map(([q,a]) => `
+    <details class="group py-5">
+      <summary class="flex justify-between gap-4 cursor-pointer list-none font-semibold text-lg">${L(q)}<span class="text-brand-600 group-open:rotate-45 transition text-2xl leading-none">+</span></summary>
+      <p class="text-muted mt-3">${L(a)}</p></details>`).join('');
+
+  $('#reqType').innerHTML = REQ_TYPES.map(r => `<option value="${r}">${t('req_' + r)}</option>`).join('');
+  renderChips(); renderDocs();
+}
+
+function renderChips() {
+  const all = [{id:'all', label:t('all')}, ...SPECS.map(s => ({id:s.id, label:L(s.name)}))];
+  $('#chips').innerHTML = all.map(s =>
+    `<button class="chip shrink-0 px-4 h-10 rounded-full border border-line bg-white text-sm font-medium hover:border-ink" data-chip="${s.id}" aria-pressed="${s.id===activeSpec}">${s.label}</button>`).join('');
+}
+function setSpec(id) { activeSpec = id; renderChips(); }
+
+function renderDocs() {
+  const q = $('#docSearch').value.trim().toLowerCase();
+  const list = DOCTORS.filter(d => {
+    const s = SPECS.find(x => x.id === d.spec);
+    const hay = [d.name, ...Object.values(s.name), ...Object.values(s.desc), s.keys].join(' ').toLowerCase();
+    return (activeSpec === 'all' || d.spec === activeSpec) && (!q || hay.includes(q));
+  });
+  $('#docEmpty').classList.toggle('hidden', list.length > 0);
+  $('#docGrid').innerHTML = list.map(d => `
+    <article class="bg-white border border-line rounded-2xl p-5 flex flex-col">
+      <div class="flex gap-4 items-center">
+        <div class="w-14 h-14 rounded-full bg-brand-100 text-brand-700 grid place-items-center font-semibold text-lg shrink-0">${initials(d.name)}</div>
+        <div><h3 class="font-semibold text-lg leading-tight">${d.name}</h3><p class="text-brand-600 text-sm font-medium">${specName(d.spec)}</p></div>
+      </div>
+      <dl class="grid grid-cols-2 gap-2 text-sm mt-5">
+        <div><dt class="text-muted">${t('exp')}</dt><dd class="font-semibold">${d.exp} ${t('years')}</dd></div>
+        <div><dt class="text-muted">${t('visit_price')}</dt><dd class="font-semibold">${money(d.price)}</dd></div>
+      </dl>
+      <button data-book="${d.id}" class="mt-5 h-11 rounded-full border-2 border-ink font-semibold hover:bg-ink hover:text-white transition">${t('book_btn')}</button>
+    </article>`).join('');
+}
+
+function goDoctors(spec) { if (spec) setSpec(spec); renderDocs(); $('#shifokorlar').scrollIntoView({behavior:'smooth'}); }
+$('#specGrid').addEventListener('click', e => { const b = e.target.closest('[data-spec]'); if (b) { $('#docSearch').value=''; goDoctors(b.dataset.spec); } });
+$('#popularTags').addEventListener('click', e => { const b = e.target.closest('[data-spec]'); if (b) goDoctors(b.dataset.spec); });
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-chip]'); if (b) { setSpec(b.dataset.chip); renderDocs(); } });
+$('#docSearch').addEventListener('input', renderDocs);
+$('#heroSearch').addEventListener('submit', e => { e.preventDefault(); $('#docSearch').value = $('#heroInput').value; goDoctors('all'); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-book]'); if (b) openBooking(+b.dataset.book, b.dataset.time);
+});
+$('#menuBtn').addEventListener('click', () => $('#mobileMenu').classList.toggle('hidden'));
+$('#mobileMenu').addEventListener('click', e => { if (e.target.tagName === 'A') $('#mobileMenu').classList.add('hidden'); });
+
+/* Ariza yuborish */
+$('#requestForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  const list = store.get('requests');
+  list.unshift({ id:uid(), ...f, status:'new', created:new Date().toISOString() });
+  store.set('requests', list);
+  e.target.reset(); $('#reqDone').classList.remove('hidden');
+  setTimeout(() => $('#reqDone').classList.add('hidden'), 4000);
+  renderAdmin();
+});
+
+/* =====================================================================
+   QABULGA YOZILISH
+   ===================================================================== */
+const dlg = $('#booking');
+function fillBookingSelects(spec, docId) {
+  $('#bSpec').innerHTML = SPECS.map(s => `<option value="${s.id}">${L(s.name)}</option>`).join('');
+  $('#bSpec').value = spec;
+  $('#bDoc').innerHTML = DOCTORS.filter(d => d.spec === spec).map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+  if (docId != null) $('#bDoc').value = docId;
+  $('#bTime').innerHTML = TIMES.map(x => `<option>${x}</option>`).join('');
+}
+$('#bSpec').addEventListener('change', e => fillBookingSelects(e.target.value));
+function openBooking(docId, time) {
+  const d = docById(docId) || (activeSpec !== 'all' ? DOCTORS.find(x => x.spec === activeSpec) : DOCTORS[0]);
+  fillBookingSelects(d.spec, d.id);
+  $('#bDate').min = todayISO(); $('#bDate').value = todayISO();
+  if (time) $('#bTime').value = time;
+  $('#bookingForm').classList.remove('hidden'); $('#bookingDone').classList.add('hidden');
+  dlg.showModal();
+}
+$$('[data-open-booking]').forEach(b => b.addEventListener('click', () => openBooking()));
+dlg.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target === dlg) dlg.close(); });
+$('#bookingForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  const doc = docById(f.doctor);
+  const list = store.get('bookings');
+  list.unshift({ id:uid(), name:f.name, phone:f.phone, spec:doc.spec, doctor:doc.id, date:f.date, time:f.time,
+                 note:f.note, status:'new', paid:false, created:new Date().toISOString() });
+  store.set('bookings', list);
+  $('#doneText').textContent = t('done_text').replace('{name}', f.name).replace('{date}', f.date)
+    .replace('{time}', f.time).replace('{doc}', `${doc.name} (${specName(doc.spec)})`);
+  e.target.reset();
+  $('#bookingForm').classList.add('hidden'); $('#bookingDone').classList.remove('hidden');
+  renderAdmin();
+});
+
+/* =====================================================================
+   ADMIN PANEL
+   ===================================================================== */
+const STATUS_CLS = {
+  new:'bg-amber-100 text-amber-800', confirmed:'bg-sky-100 text-sky-800', done:'bg-brand-100 text-brand-700',
+  cancelled:'bg-zinc-200 text-zinc-600', processed:'bg-brand-100 text-brand-700',
+};
+const badge = st => `<span class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_CLS[st]}">${t('st_' + st)}</span>`;
+const actBtn = (act, id, label, cls='') => `<button data-act="${act}" data-id="${id}" class="h-8 px-3 rounded-full border border-line text-xs font-semibold hover:border-ink ${cls}">${label}</button>`;
+let currentTab = 'bookings';
+
+function route() {
+  const isAdmin = location.hash === '#admin';
+  $('#publicView').classList.toggle('hidden', isAdmin);
+  $('#adminView').classList.toggle('hidden', !isAdmin);
+  const ok = sessionStorage.getItem('clinic_admin') === '1';
+  $('#pinGate').classList.toggle('hidden', ok);
+  $('#adminPanel').classList.toggle('hidden', !ok);
+  $('#logoutBtn').classList.toggle('hidden', !ok);
+  if (isAdmin) { window.scrollTo(0,0); renderAdmin(); }
+}
+window.addEventListener('hashchange', route);
+$('#pinForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if ($('#pinInput').value === ADMIN_PIN) { sessionStorage.setItem('clinic_admin','1'); $('#pinInput').value=''; $('#pinErr').classList.add('hidden'); route(); }
+  else $('#pinErr').classList.remove('hidden');
+});
+$('#logoutBtn').addEventListener('click', () => { sessionStorage.removeItem('clinic_admin'); route(); });
+
+$$('.tab').forEach(b => b.addEventListener('click', () => { currentTab = b.dataset.tab; renderAdmin(); }));
+
+function renderAdmin() {
+  if ($('#adminPanel').classList.contains('hidden')) return;
+  const bookings = store.get('bookings'), requests = store.get('requests'), txs = store.get('txs');
+  const today = todayISO();
+
+  // KPI
+  $('#kpi1').textContent = bookings.filter(b => b.date === today && b.status !== 'cancelled').length;
+  $('#kpi2').textContent = bookings.filter(b => b.status === 'new').length;
+  $('#kpi3').textContent = requests.filter(r => r.status === 'new').length;
+  $('#kpi4').textContent = money(txs.filter(x => x.kind === 'income' && x.date === today).reduce((s,x) => s + +x.amount, 0));
+  $('#cntB').textContent = bookings.length; $('#cntR').textContent = requests.length;
+
+  $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === currentTab));
+  $$('.tabPane').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + currentTab));
+
+  renderBookings(bookings); renderRequests(requests); renderBilling(bookings, txs);
+}
+
+/* ---- Qabullar ---- */
+function renderBookings(all) {
+  const stSel = $('#bkStatus'), cur = stSel.value || 'all';
+  stSel.innerHTML = ['all','new','confirmed','done','cancelled'].map(s => `<option value="${s}">${t('st_' + s)}</option>`).join('');
+  stSel.value = cur;
+  const q = $('#bkSearch').value.trim().toLowerCase(), d = $('#bkDate').value;
+  const list = all.filter(b => (cur === 'all' || b.status === cur) && (!d || b.date === d) &&
+    (!q || [b.name, b.phone, docById(b.doctor)?.name, specName(b.spec)].join(' ').toLowerCase().includes(q)))
+    .sort((a,b) => (b.date + b.time).localeCompare(a.date + a.time));
+  $('#bkEmpty').classList.toggle('hidden', list.length > 0);
+  $('#bkBody').innerHTML = list.map(b => {
+    const doc = docById(b.doctor);
+    let acts = '';
+    if (b.status === 'new') acts += actBtn('bk-confirm', b.id, t('act_confirm'));
+    if (b.status === 'new' || b.status === 'confirmed') acts += actBtn('bk-done', b.id, t('act_done')) + actBtn('bk-cancel', b.id, t('act_cancel'));
+    if (b.status === 'done' && !b.paid) acts += actBtn('bk-pay', b.id, t('act_pay'), 'bg-brand-500 text-white border-brand-500');
+    acts += actBtn('bk-del', b.id, '✕', 'text-coral');
+    return `<tr class="align-top">
+      <td class="p-3 whitespace-nowrap"><div class="font-semibold">${esc(b.date)}</div><div class="text-muted">${esc(b.time)}</div></td>
+      <td class="p-3"><div class="font-semibold">${esc(b.name)}</div><a href="tel:${esc(b.phone)}" class="text-brand-600">${esc(b.phone)}</a></td>
+      <td class="p-3"><div>${esc(doc?.name)}</div><div class="text-muted">${specName(b.spec)}</div></td>
+      <td class="p-3 text-muted max-w-[220px]">${esc(b.note) || '—'}</td>
+      <td class="p-3">${badge(b.status)}</td>
+      <td class="p-3">${b.paid ? `<span class="text-brand-600 font-semibold">${t('paid')}</span>` : `<span class="text-muted">${t('not_paid')}</span>`}</td>
+      <td class="p-3"><div class="flex flex-wrap gap-1 justify-end">${acts}</div></td></tr>`;
+  }).join('');
+}
+['#bkStatus','#bkDate','#bkSearch'].forEach(s => $(s).addEventListener('input', renderAdmin));
+$('#bkCsv').addEventListener('click', () => downloadCSV('qabullar.csv', [
+  [t('date'), t('time'), t('patient'), 'Tel', t('doctor'), t('f_spec'), t('f_note'), t('status'), t('payment')],
+  ...store.get('bookings').map(b => [b.date, b.time, b.name, b.phone, docById(b.doctor)?.name, specName(b.spec), b.note, t('st_' + b.status), b.paid ? t('paid') : t('not_paid')])
+]));
+
+/* ---- Arizalar ---- */
+function renderRequests(all) {
+  const stSel = $('#rqStatus'), cur = stSel.value || 'all';
+  stSel.innerHTML = ['all','new','processed'].map(s => `<option value="${s}">${t('st_' + s)}</option>`).join('');
+  stSel.value = cur;
+  const q = $('#rqSearch').value.trim().toLowerCase();
+  const list = all.filter(r => (cur === 'all' || r.status === cur) &&
+    (!q || [r.name, r.phone, r.message].join(' ').toLowerCase().includes(q)));
+  $('#rqEmpty').classList.toggle('hidden', list.length > 0);
+  $('#rqBody').innerHTML = list.map(r => `<tr class="align-top">
+    <td class="p-3 whitespace-nowrap text-muted">${new Date(r.created).toLocaleString({uz:'uz-UZ',ru:'ru-RU',en:'en-GB'}[lang], {dateStyle:'short', timeStyle:'short'})}</td>
+    <td class="p-3"><div class="font-semibold">${esc(r.name)}</div><a href="tel:${esc(r.phone)}" class="text-brand-600">${esc(r.phone)}</a></td>
+    <td class="p-3">${t('req_' + r.type)}</td>
+    <td class="p-3 text-muted max-w-[320px]">${esc(r.message) || '—'}</td>
+    <td class="p-3">${badge(r.status)}</td>
+    <td class="p-3"><div class="flex flex-wrap gap-1 justify-end">
+      ${r.status === 'new' ? actBtn('rq-process', r.id, t('act_process')) : ''}${actBtn('rq-del', r.id, '✕', 'text-coral')}</div></td></tr>`).join('');
+}
+['#rqStatus','#rqSearch'].forEach(s => $(s).addEventListener('input', renderAdmin));
+$('#rqCsv').addEventListener('click', () => downloadCSV('arizalar.csv', [
+  [t('created'), t('patient'), 'Tel', t('type'), t('message'), t('status')],
+  ...store.get('requests').map(r => [r.created, r.name, r.phone, t('req_' + r.type), r.message, t('st_' + r.status)])
+]));
+
+/* ---- Hisob-kitob ---- */
+function inPeriod(date, p) {
+  if (p === 'all') return true;
+  const today = todayISO();
+  if (p === 'today') return date === today;
+  if (p === 'month') return date.slice(0,7) === today.slice(0,7);
+  const d = new Date(); d.setDate(d.getDate() - 6); return date >= isoDate(d) && date <= today;
+}
+function renderBilling(bookings, txs) {
+  const pSel = $('#period'), p = pSel.value || 'month';
+  pSel.innerHTML = ['today','week','month','all'].map(x => `<option value="${x}">${t('p_' + x)}</option>`).join('');
+  pSel.value = p;
+  const list = txs.filter(x => inPeriod(x.date, p)).sort((a,b) => b.date.localeCompare(a.date));
+  const inc = list.filter(x => x.kind === 'income').reduce((s,x) => s + +x.amount, 0);
+  const out = list.filter(x => x.kind === 'expense').reduce((s,x) => s + +x.amount, 0);
+  $('#sumIn').textContent = money(inc); $('#sumOut').textContent = money(out);
+  $('#sumProfit').textContent = money(inc - out);
+  $('#sumProfit').className = 'text-2xl font-semibold mt-1 tabular-nums ' + (inc - out < 0 ? 'text-coral' : '');
+  $('#sumUnpaid').textContent = bookings.filter(b => b.status === 'done' && !b.paid).length;
+
+  // Selectlar (forma qiymatlarini saqlab qolamiz)
+  const keep = { b:$('#txBooking').value, d:$('#txDoctor').value, c:$('#txCat').value, m:$('#txMethod').value };
+  $('#txBooking').innerHTML = `<option value="">${t('no_link')}</option>` + bookings.filter(b => b.status !== 'cancelled' && !b.paid)
+    .map(b => `<option value="${b.id}">${esc(b.date)} ${esc(b.time)} · ${esc(b.name)} · ${esc(docById(b.doctor)?.name)}</option>`).join('');
+  $('#txDoctor').innerHTML = `<option value="">—</option>` + DOCTORS.map(d => `<option value="${d.id}">${d.name} (${specName(d.spec)})</option>`).join('');
+  $('#txCat').innerHTML = EXP_CATS.map(c => `<option value="${c}">${t('c_' + c)}</option>`).join('');
+  $('#txMethod').innerHTML = METHODS.map(m => `<option value="${m}">${t('m_' + m)}</option>`).join('');
+  if ([...$('#txBooking').options].some(o => o.value === keep.b)) $('#txBooking').value = keep.b;
+  if (keep.d) $('#txDoctor').value = keep.d; if (keep.c) $('#txCat').value = keep.c; if (keep.m) $('#txMethod').value = keep.m;
+  if (!$('#txDate').value) $('#txDate').value = todayISO();
+
+  $('#txEmpty').classList.toggle('hidden', list.length > 0);
+  $('#txBody').innerHTML = list.map(x => `<tr>
+    <td class="p-3 whitespace-nowrap">${esc(x.date)}</td>
+    <td class="p-3">${esc(x.desc)}${x.kind === 'expense' ? `<div class="text-xs text-muted">${t('c_' + x.category)}</div>` : ''}</td>
+    <td class="p-3">${x.doctor !== '' && x.doctor != null ? esc(docById(x.doctor)?.name) : '—'}</td>
+    <td class="p-3">${t('m_' + x.method)}</td>
+    <td class="p-3 text-right font-semibold tabular-nums whitespace-nowrap ${x.kind === 'income' ? 'text-brand-600' : 'text-coral'}">${x.kind === 'income' ? '+' : '−'}${money(x.amount)}</td>
+    <td class="p-3 text-right">${actBtn('tx-del', x.id, '✕', 'text-coral')}</td></tr>`).join('');
+
+  const group = (arr, keyFn) => Object.entries(arr.reduce((m,x) => { const k = keyFn(x); m[k] = (m[k]||0) + +x.amount; return m; }, {})).sort((a,b) => b[1]-a[1]);
+  const incomes = list.filter(x => x.kind === 'income');
+  const bar = (label, val, max) => `<li><div class="flex justify-between gap-2"><span>${label}</span><span class="font-semibold tabular-nums">${money(val)}</span></div>
+    <div class="h-1.5 bg-paper rounded-full mt-1"><div class="h-1.5 bg-brand-500 rounded-full" style="width:${max ? Math.round(val/max*100) : 0}%"></div></div></li>`;
+  const byDoc = group(incomes.filter(x => x.doctor !== '' && x.doctor != null), x => x.doctor);
+  $('#byDoctor').innerHTML = byDoc.length ? byDoc.map(([k,v]) => bar(esc(docById(k)?.name), v, byDoc[0][1])).join('') : `<li class="text-muted">${t('no_data')}</li>`;
+  const byM = group(incomes, x => x.method);
+  $('#byMethod').innerHTML = byM.length ? byM.map(([k,v]) => bar(t('m_' + k), v, byM[0][1])).join('') : `<li class="text-muted">${t('no_data')}</li>`;
+}
+$('#period').addEventListener('input', renderAdmin);
+
+function syncKind() {
+  const kind = new FormData($('#txForm')).get('kind');
+  $$('.incomeOnly').forEach(el => el.classList.toggle('hidden', kind !== 'income'));
+  $$('.expenseOnly').forEach(el => el.classList.toggle('hidden', kind !== 'expense'));
+}
+$$('#txForm [name=kind]').forEach(r => r.addEventListener('change', syncKind));
+$('#txBooking').addEventListener('change', e => {
+  const b = store.get('bookings').find(x => x.id === e.target.value); if (!b) return;
+  const doc = docById(b.doctor);
+  $('#txDoctor').value = doc.id; $('#txAmount').value = doc.price;
+  $('#txDesc').value = `${t('visit')}: ${b.name} — ${specName(b.spec)}`;
+});
+$('#txForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  const tx = { id:uid(), kind:f.kind, desc:f.desc, amount:+f.amount, date:f.date, method:f.method,
+               doctor: f.kind === 'income' ? f.doctor : '', category: f.kind === 'expense' ? f.category : '',
+               bookingId: f.kind === 'income' ? f.bookingId : '' };
+  const txs = store.get('txs'); txs.push(tx); store.set('txs', txs);
+  if (tx.bookingId) {
+    const bs = store.get('bookings'); const b = bs.find(x => x.id === tx.bookingId);
+    if (b) { b.paid = true; b.status = 'done'; store.set('bookings', bs); }
+  }
+  e.target.reset(); $('#txDate').value = todayISO(); syncKind(); renderAdmin();
+});
+$('#txCsv').addEventListener('click', () => downloadCSV('hisob-kitob.csv', [
+  [t('date'), t('type'), t('description'), t('doctor'), t('category'), t('method'), t('amount')],
+  ...store.get('txs').map(x => [x.date, t(x.kind), x.desc, x.doctor !== '' ? docById(x.doctor)?.name : '', x.category ? t('c_' + x.category) : '', t('m_' + x.method), (x.kind === 'expense' ? -1 : 1) * x.amount])
+]));
+
+/* ---- Jadval amallari ---- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const id = b.dataset.id, act = b.dataset.act;
+  const bookings = store.get('bookings'), requests = store.get('requests'), txs = store.get('txs');
+  const bk = bookings.find(x => x.id === id), rq = requests.find(x => x.id === id);
+  if (act === 'bk-confirm') bk.status = 'confirmed';
+  if (act === 'bk-done') bk.status = 'done';
+  if (act === 'bk-cancel') bk.status = 'cancelled';
+  if (act === 'bk-del' && confirm(t('confirm_delete'))) bookings.splice(bookings.indexOf(bk), 1);
+  if (act === 'rq-process') rq.status = 'processed';
+  if (act === 'rq-del' && confirm(t('confirm_delete'))) requests.splice(requests.indexOf(rq), 1);
+  if (act === 'tx-del' && confirm(t('confirm_delete'))) {
+    const x = txs.find(v => v.id === id);
+    if (x.bookingId) { const bb = bookings.find(v => v.id === x.bookingId); if (bb) bb.paid = false; }
+    txs.splice(txs.indexOf(x), 1);
+  }
+  store.set('bookings', bookings); store.set('requests', requests); store.set('txs', txs);
+  if (act === 'bk-pay') {
+    currentTab = 'billing'; renderAdmin();
+    $('#txForm [value=income]').checked = true; syncKind();
+    $('#txBooking').value = id; $('#txBooking').dispatchEvent(new Event('change'));
+    $('#txForm').scrollIntoView({behavior:'smooth', block:'start'});
+    return;
+  }
+  renderAdmin();
+});
+
+/* ---- Namuna ma'lumot va tozalash ---- */
+$('#seedBtn').addEventListener('click', () => {
+  const names = ['Ali Valiyev','Gulchehra Nosirova','Javohir Qobilov','Zilola Rasulova','Mirjalol Ortiqov','Nargiza Hakimova','Sanjar Bekmurodov','Oydin Karimova','Rayhona Fozilova','Islom Tojiyev'];
+  const sts = ['new','new','confirmed','confirmed','done','done','done','cancelled','done','new'];
+  const bookings = store.get('bookings'), txs = store.get('txs'), requests = store.get('requests');
+  names.forEach((n, i) => {
+    const doc = DOCTORS[(i * 7) % DOCTORS.length], d = new Date(); d.setDate(d.getDate() - (i % 4));
+    const b = { id:uid(), name:n, phone:'+998 90 ' + (100 + i*37) + ' ' + (10 + i) + ' ' + (20 + i), spec:doc.spec, doctor:doc.id,
+      date:isoDate(d), time:TIMES[i % TIMES.length], note:'', status:sts[i], paid:false, created:new Date().toISOString() };
+    if (b.status === 'done' && i % 2 === 0) {
+      b.paid = true;
+      txs.push({ id:uid(), kind:'income', desc:`${t('visit')}: ${n} — ${specName(doc.spec)}`, amount:doc.price, date:b.date,
+                 method:METHODS[i % 4], doctor:String(doc.id), category:'', bookingId:b.id });
+    }
+    bookings.push(b);
+  });
+  txs.push({ id:uid(), kind:'expense', desc:'Ijara / Аренда', amount:8000000, date:todayISO().slice(0,8) + '01', method:'transfer', doctor:'', category:'rent', bookingId:'' });
+  txs.push({ id:uid(), kind:'expense', desc:'Plomba materiallari', amount:1200000, date:todayISO(), method:'card', doctor:'', category:'supplies', bookingId:'' });
+  requests.push({ id:uid(), name:'Shoira Aminova', phone:'+998 93 555 12 12', type:'cb', message:"Logoped haqida ma'lumot kerak", status:'new', created:new Date().toISOString() });
+  requests.push({ id:uid(), name:'Пётр Ким', phone:'+998 97 222 33 44', type:'q', message:'Есть ли детский стоматолог в воскресенье?', status:'new', created:new Date().toISOString() });
+  store.set('bookings', bookings); store.set('txs', txs); store.set('requests', requests);
+  renderAdmin(); alert(t('seeded'));
+});
+$('#clearBtn').addEventListener('click', () => {
+  if (!confirm(t('confirm_clear'))) return;
+  ['bookings','requests','txs'].forEach(k => localStorage.removeItem('clinic_' + k)); renderAdmin();
+});
+
+/* =====================================================================
+   ISHGA TUSHIRISH
+   ===================================================================== */
+function renderAll() { applyStatic(); renderPublic(); renderAdmin(); }
+renderAll(); syncKind(); route();
+</script>
+
+  <div class="mobile-nav lg:hidden">
+    <button onclick="location.hash='#top'"><span style="font-size: 20px">🏠</span><span>Asosiy</span></button>
+    <button onclick="location.hash='#yonalishlar'"><span style="font-size: 20px">📂</span><span>Sohalar</span></button>
+    <button onclick="openBook()"><span style="font-size: 20px">➕</span><span>Yozilish</span></button>
+    <button onclick="location.hash='#admin'"><span style="font-size: 20px">⚙️</span><span>Admin</span></button>
+  </div>
+</body>
+</html>
